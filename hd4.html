@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Luyện tập HĐ4 – Chọn ứng dụng giao đồ ăn</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(160deg,#0D47A1,#1976D2);color:#fff;min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:18px 16px 70px}
+h1{font-size:23px;text-align:center;margin:8px 0 4px}
+.sub{text-align:center;font-size:15px;opacity:.9;margin-bottom:16px}
+.card{background:#fff;color:#14213D;border-radius:18px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+label{font-weight:700;font-size:17px;display:block;margin-bottom:8px}
+input[type=text]{width:100%;font-size:20px;padding:12px 14px;border:3px solid #1565C0;border-radius:12px;outline:none}
+.btn{display:block;width:100%;margin-top:16px;font-size:21px;font-weight:700;padding:14px;border:none;border-radius:14px;background:#FFC107;color:#14213D;box-shadow:0 4px 0 #C79100}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #C79100}
+.btn:disabled{opacity:.5}
+.btn.blue{background:#E3F2FD;box-shadow:0 4px 0 #90CAF9}
+.row{display:flex;gap:10px}
+.row .btn{flex:1}
+.tl{background:#FFF8E1;border:3px solid #FFC107;border-radius:12px;padding:10px 12px;margin-top:12px;font-size:15px;color:#14213D}
+.tl b{color:#B26A00}
+.tl ul{margin:6px 0 0;padding-left:20px}
+.tl li{margin:4px 0;line-height:1.35}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:17px;margin-bottom:10px}
+.pill{background:rgba(255,255,255,.18);padding:6px 12px;border-radius:999px}
+.dots{display:flex;gap:8px;justify-content:center;margin:4px 0 12px}
+.dots span{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.35)}
+.dots span.on{background:#FFC107}
+table.sl{border-collapse:collapse;width:100%;font-size:13px;margin-bottom:14px}
+table.sl th,table.sl td{border:1.5px solid #14213D;padding:5px 2px;text-align:center}
+table.sl th{font-weight:700}
+table.sl td.l,table.sl th:first-child{font-weight:700;text-align:left;padding-left:5px}
+.nhan{font-size:15px;font-weight:700;color:#1565C0;margin-bottom:4px}
+.q{font-size:18px;line-height:1.45;margin:2px 0 12px;font-weight:700}
+.num{display:flex;align-items:center;gap:10px;margin:10px 0}
+.num span{width:56px;font-size:19px;font-weight:700;flex:none}
+.num input{flex:1;font-size:21px;text-align:center;padding:11px;border:3px solid #BBDEFB;border-radius:12px;outline:none;color:#14213D}
+.num input:focus{border-color:#1565C0}
+.ds{border:3px solid #BBDEFB;border-radius:14px;padding:10px 12px;margin:10px 0;background:#F5FAFF}
+.ds .mt{font-size:16px;line-height:1.4;margin-bottom:8px;color:#14213D}
+.ds .mt b{color:#1565C0}
+.ds .bs{display:flex;gap:10px}
+.ds .bs button{flex:1;font-size:18px;font-weight:700;padding:10px;border:3px solid #BBDEFB;border-radius:12px;background:#fff;color:#14213D}
+.ds .bs button.on{background:#1565C0;color:#fff;border-color:#0D47A1}
+.hint{font-size:14px;color:#455A64;margin-top:6px}
+.big{font-size:54px;font-weight:800;text-align:center;color:#1565C0;margin:6px 0}
+.center{text-align:center}
+.msg{color:#C62828;font-weight:700;margin-top:10px;min-height:20px}
+.foot{position:fixed;left:0;right:0;bottom:0;text-align:center;font-size:13px;padding:8px;background:rgba(0,0,0,.25)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:20px}
+.modal .card{max-width:420px;width:100%}
+sub{font-size:.7em}
+</style></head><body>
+<div class="wrap">
+  <h1>LUYỆN TẬP – CHỌN ỨNG DỤNG</h1>
+  <div class="sub">Khoảng tứ phân vị (HĐ4)</div>
+
+  <div id="s0" class="card">
+    <label for="ten">Tên cặp đôi</label>
+    <input id="ten" type="text" maxlength="40" placeholder="Ví dụ: An – Bình" autocomplete="off">
+    <div class="tl"><b>THỂ LỆ</b>
+      <ul>
+        <li>3 ý, tổng <b>10 điểm</b>: ý a) 3 điểm, ý b) 3 điểm, ý c) 4 điểm.</li>
+        <li>Mỗi số đúng được 1 điểm, mỗi mệnh đề đúng được 1 điểm.</li>
+        <li>Xếp hạng theo <b>điểm trước</b>, điểm bằng nhau mới xét <b>thời gian</b>.</li>
+        <li>Làm nhanh mà sai thì vẫn xếp sau. Đừng bấm bừa.</li>
+        <li>Thầy sẽ <b>khóa bài</b> khi hết giờ. Vinh danh <b>3 cặp</b> dẫn đầu.</li>
+      </ul>
+    </div>
+    <button id="go" class="btn" disabled>BẮT ĐẦU</button>
+    <div id="m0" class="msg"></div>
+  </div>
+
+  <div id="s1" style="display:none">
+    <div class="top"><span class="pill" id="prog">Ý 1/3</span><span class="pill" id="clock">0:00</span></div>
+    <div class="dots" id="dots"></div>
+    <div class="card">
+      <div id="bang"></div>
+      <div class="nhan" id="nhan"></div>
+      <div class="q" id="qtext"></div>
+      <div id="opts"></div>
+      <div class="row">
+        <button class="btn blue" id="prev">◀ Ý trước</button>
+        <button class="btn" id="next">Ý tiếp ▶</button>
+      </div>
+      <div id="m1" class="msg"></div>
+    </div>
+  </div>
+
+  <div id="s2" class="card center" style="display:none">
+    <div style="font-size:22px;font-weight:700" id="tenKQ"></div>
+    <div class="big" id="diem"></div>
+    <div style="font-size:18px">Thời gian: <b id="tg"></b></div>
+    <p style="font-size:17px;margin-top:16px">Kết quả đã được ghi nhận.<br>Hãy theo dõi bảng xếp hạng trên màn hình lớp!</p>
+  </div>
+</div>
+
+<div class="modal" id="cf"><div class="card center">
+  <div style="font-size:20px;font-weight:700;margin-bottom:6px">Nộp bài?</div>
+  <div id="cfText" style="font-size:16px"></div>
+  <div class="row"><button class="btn blue" id="cfNo">Làm tiếp</button><button class="btn" id="cfYes">Kết thúc</button></div>
+</div></div>
+
+<div class="foot">Tác giả: Phan Trần Lưu Phong</div>
+
+<script src="config.js"></script>
+<script>
+var BAI = 'hd4';
+var DE = null, BANG = '', TOI_DA = 10, token = null, i = 0, tl = [], t0 = 0, timer = null, busy = false;
+var $ = function (id) { return document.getElementById(id); };
+function fmtTime(ms) { var s = ms / 1000, m = Math.floor(s / 60); var r = (s - m * 60).toFixed(1).replace('.', ','); if (s - m * 60 < 10) r = '0' + r; return m + ':' + r; }
+function fmtDiem(d) { return String(d).replace('.', ','); }
+var KEY = 'hd4_doi_v1';
+try {
+  var saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+  if (saved && saved.done && saved.token) {
+    showDone(saved);
+    goiMayChu('daNop', [BAI, saved.token]).then(function (con) {
+      if (!con) { localStorage.removeItem(KEY); $('s2').style.display = 'none'; $('s0').style.display = 'block'; }
+    }, function () {});
+  }
+} catch (e) {}
+
+$('ten').addEventListener('input', function () { $('go').disabled = this.value.trim().length < 2; });
+$('go').addEventListener('click', function () {
+  if (busy) return; busy = true; $('go').disabled = true; $('m0').textContent = 'Đang kết nối...';
+  goiMayChu('batDau', [BAI, $('ten').value]).then(function (r) {
+    busy = false;
+    if (!r.ok) { $('m0').textContent = r.msg; $('go').disabled = false; return; }
+    DE = r.de; BANG = r.bang || ''; TOI_DA = r.toiDa || 10; token = r.token;
+    tl = DE.map(function (d) { var a = []; for (var k = 0; k < d.soO; k++) a.push(null); return a; });
+    t0 = Date.now();
+    $('bang').innerHTML = BANG;
+    $('s0').style.display = 'none'; $('s1').style.display = 'block';
+    timer = setInterval(function () { $('clock').textContent = fmtTime(Date.now() - t0).replace(/,\d$/, ''); }, 250);
+    show();
+  }, function () { busy = false; $('m0').textContent = 'Mất kết nối, hãy bấm lại.'; $('go').disabled = false; });
+});
+
+function show() {
+  var d = DE[i];
+  $('prog').textContent = 'Ý ' + (i + 1) + '/' + DE.length;
+  $('dots').innerHTML = DE.map(function (_, k) { return '<span class="' + (k <= i ? 'on' : '') + '"></span>'; }).join('');
+  $('nhan').textContent = d.nhan || '';
+  $('qtext').innerHTML = d.q;
+  var h = '';
+  if (d.loai === 'so') {
+    h = d.o.map(function (lb, k) {
+      return '<div class="num"><span>' + lb + '</span><input type="text" inputmode="decimal" data-k="' + k + '" placeholder="?"></div>';
+    }).join('') + '<div class="hint">Dùng dấu phẩy cho phần thập phân. Đơn vị: phút.</div>';
+  } else {
+    h = d.o.map(function (mt, k) {
+      var v = tl[i][k];
+      return '<div class="ds"><div class="mt"><b>' + 'abcd'[k] + ')</b> ' + mt + '</div><div class="bs">' +
+        '<button data-k="' + k + '" data-v="1"' + (v === true ? ' class="on"' : '') + '>Đúng</button>' +
+        '<button data-k="' + k + '" data-v="0"' + (v === false ? ' class="on"' : '') + '>Sai</button></div></div>';
+    }).join('');
+  }
+  $('opts').innerHTML = h;
+  if (d.loai === 'so') {
+    [].forEach.call(document.querySelectorAll('.num input'), function (n) {
+      var k = Number(n.getAttribute('data-k'));
+      n.value = tl[i][k] == null ? '' : tl[i][k];
+      n.addEventListener('input', function () { tl[i][k] = this.value.trim() || null; });
+    });
+  } else {
+    [].forEach.call(document.querySelectorAll('.ds .bs button'), function (b) {
+      b.addEventListener('click', function () {
+        tl[i][Number(this.getAttribute('data-k'))] = this.getAttribute('data-v') === '1';
+        show();
+      });
+    });
+  }
+  $('prev').style.visibility = i === 0 ? 'hidden' : 'visible';
+  $('next').textContent = i === DE.length - 1 ? 'KẾT THÚC' : 'Ý tiếp ▶';
+  $('m1').textContent = '';
+}
+function soTrong() {
+  var n = 0;
+  tl.forEach(function (a) { a.forEach(function (x) { if (x === null) n++; }); });
+  return n;
+}
+$('prev').addEventListener('click', function () { if (i > 0) { i--; show(); } });
+$('next').addEventListener('click', function () {
+  if (i < DE.length - 1) {
+    if (tl[i].indexOf(null) >= 0) { $('m1').textContent = 'Hãy trả lời đủ các ô của ý này.'; return; }
+    i++; show(); return;
+  }
+  var trong = soTrong();
+  $('cfText').textContent = trong ? ('Còn ' + trong + ' ô chưa trả lời. Vẫn nộp bài?') : 'Sau khi nộp sẽ không sửa được.';
+  $('cf').style.display = 'flex';
+});
+$('cfNo').addEventListener('click', function () { $('cf').style.display = 'none'; });
+$('cfYes').addEventListener('click', function () {
+  if (busy) return; busy = true; $('cfYes').disabled = true; $('cfYes').textContent = 'Đang nộp...';
+  goiMayChu('nopBai', [BAI, token, tl]).then(function (r) {
+    busy = false; $('cf').style.display = 'none';
+    if (!r.ok) { $('m1').textContent = r.msg; $('cfYes').disabled = false; $('cfYes').textContent = 'Kết thúc'; return; }
+    clearInterval(timer);
+    var kq = {done: true, token: token, ten: $('ten').value.trim(), diem: r.diem, ms: r.ms, toiDa: r.toiDa || TOI_DA};
+    try { localStorage.setItem(KEY, JSON.stringify(kq)); } catch (e) {}
+    showDone(kq);
+  }, function () { busy = false; $('cfYes').disabled = false; $('cfYes').textContent = 'Kết thúc'; $('m1').textContent = 'Mất kết nối, hãy bấm Kết thúc lại.'; $('cf').style.display = 'none'; });
+});
+function showDone(kq) {
+  $('s0').style.display = 'none'; $('s1').style.display = 'none'; $('s2').style.display = 'block';
+  $('tenKQ').textContent = kq.ten;
+  $('diem').textContent = fmtDiem(kq.diem) + ' / ' + fmtDiem(kq.toiDa || TOI_DA);
+  $('tg').textContent = fmtTime(kq.ms);
+}
+</script>
+</body></html>
